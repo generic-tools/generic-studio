@@ -16,7 +16,8 @@ import { createElement, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from './renderer/App';
-import './index.css';
+import { AppProviders } from './renderer/app/AppProviders';
+import './styles/global.scss';
 
 const rootElement = document.getElementById('root');
 
@@ -25,5 +26,9 @@ if (!rootElement) {
 }
 
 createRoot(rootElement).render(
-  createElement(StrictMode, null, createElement(App)),
+  createElement(
+    StrictMode,
+    null,
+    createElement(AppProviders, null, createElement(App)),
+  ),
 );

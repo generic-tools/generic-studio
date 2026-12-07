@@ -1,3 +1,9 @@
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+
+import { AppCard } from '../../components/ui/AppCard';
+import { AppChip } from '../../components/ui/AppChip';
+
 const tools = [
   {
     name: 'Merge PDFs',
@@ -11,32 +17,56 @@ const tools = [
 
 export default function PdfStudio() {
   return (
-    <section className="content" aria-labelledby="studio-title">
-      <p className="eyebrow">Your workspace</p>
-      <h1 className="page-title" id="studio-title">
+    <Box component="section" className="content" aria-labelledby="studio-title">
+      <Typography
+        className="eyebrow"
+        component="p"
+        variant="overline"
+        color="primary.main"
+      >
+        Your workspace
+      </Typography>
+      <Typography className="page-title" variant="h3" id="studio-title">
         PDF Studio
-      </h1>
-      <p className="page-description">
+      </Typography>
+      <Typography
+        className="page-description"
+        variant="body2"
+        color="text.secondary"
+      >
         A focused home for everyday PDF tasks. Tools are being built as
         independent features within this Studio.
-      </p>
+      </Typography>
 
-      <div className="section-heading">
-        <h2>PDF tools</h2>
-        <span>Getting started</span>
-      </div>
+      <Box className="section-heading">
+        <Typography component="h2" variant="subtitle1">
+          PDF tools
+        </Typography>
+        <Typography component="span" variant="caption" color="text.secondary">
+          Getting started
+        </Typography>
+      </Box>
 
-      <div className="tool-grid">
+      <Box className="tool-grid">
         {tools.map((tool) => (
-          <article className="tool-card" key={tool.name}>
-            <div className="tool-card-header">
-              <h3>{tool.name}</h3>
-              <span className="tool-status">Coming soon</span>
-            </div>
-            <p>{tool.description}</p>
-          </article>
+          <AppCard
+            className="tool-card"
+            component="article"
+            key={tool.name}
+            variant="outlined"
+          >
+            <Box className="tool-card-header">
+              <Typography component="h3" variant="subtitle2">
+                {tool.name}
+              </Typography>
+              <AppChip label="Coming soon" size="small" variant="neutral" />
+            </Box>
+            <Typography variant="body2" color="text.secondary">
+              {tool.description}
+            </Typography>
+          </AppCard>
         ))}
-      </div>
-    </section>
+      </Box>
+    </Box>
   );
 }
