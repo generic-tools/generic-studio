@@ -12,8 +12,18 @@
  * https://electronjs.org/docs/tutorial/security
  */
 
+import { createElement, StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+
+import { App } from './renderer/App';
 import './index.css';
 
-console.log(
-  '👋 This message is being logged by the renderer process, included via Vite',
+const rootElement = document.getElementById('root');
+
+if (!rootElement) {
+  throw new Error('The application root element was not found.');
+}
+
+createRoot(rootElement).render(
+  createElement(StrictMode, null, createElement(App)),
 );
